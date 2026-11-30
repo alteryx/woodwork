@@ -853,6 +853,30 @@ def test_describe_does_not_include_index(describe_df):
     assert "index_col" not in stats_df.columns
 
 
+def test_describe_percentile_with_non_default_integer_index():
+    # percentile() indexed the sorted series with N[int(k)], which for a
+    # series with a non-RangeIndex looks up the *label* int(k) instead of the
+    # position (issue #1872). It raises a KeyError when the label is absent
+    # and silently returns the wrong value when it is present.
+    df = pd.DataFrame({"a": [1, 2, 3, 4, 5]})
+    df["idx"] = [3, 4, 5, 6, 7]  # label 1 is absent -> KeyError before fix
+    df = df.set_index("idx")
+    df.ww.init()
+    stats = df.ww.describe()
+    assert stats["a"]["first_quartile"] == 2
+    assert stats["a"]["second_quartile"] == 3
+    assert stats["a"]["third_quartile"] == 4
+
+    df2 = pd.DataFrame({"a": [1, 2, 3, 4, 5]})
+    df2["idx"] = [3, 4, 5, 6, 1]  # label 1 is present -> wrong value before fix
+    df2 = df2.set_index("idx")
+    df2.ww.init()
+    stats2 = df2.ww.describe()
+    assert stats2["a"]["first_quartile"] == 2
+    assert stats2["a"]["second_quartile"] == 3
+    assert stats2["a"]["third_quartile"] == 4
+
+
 def test_describe_accessor_method(describe_df):
     categorical_ltypes = [
         Categorical,

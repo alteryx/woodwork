@@ -42,7 +42,7 @@ def percentile(N, percent, count):
     f = math.floor(k)
     c = math.ceil(k)
     if f == c:
-        return N[int(k)]
+        return N.iat[int(k)]
     d0 = N.iat[int(f)] * (c - k)
     d1 = N.iat[int(c)] * (k - f)
     return d0 + d1
