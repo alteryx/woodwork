@@ -7,6 +7,7 @@ Future Release
 ==============
     * Enhancements
     * Fixes
+        * Fixed a bug in ``ww.describe`` where percentile statistics were looked up by index label instead of by position when the DataFrame had a non-default index :pr:`1877`
     * Changes
         * Restrict numpy to <2.0.0 :pr:`1869`
     * Documentation Changes
