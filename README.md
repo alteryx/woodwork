@@ -1,3 +1,5 @@
+> **⚠️ This project is no longer maintained.**
+
 <p align="center"><img width=50% src="https://alteryx-oss-web-images.s3.amazonaws.com/woodwork.svg" alt="Woodwork" /></p>
 <p align="center">
     <a href="https://github.com/alteryx/woodwork/actions/workflows/tests_with_latest_deps.yaml" alt="Tests" target="_blank">
